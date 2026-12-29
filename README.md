@@ -1,5 +1,57 @@
 # Lama Berada di Kantin FST: Hasil Kajian dan Simulasi
 
+## UAS · Simulasi antrean dengan SimPy
+
+Dalam **eksperimen sintetis** dengan 125 kedatangan per jam, penambahan penjual keenam menghemat rata-rata 63,7 detik waktu tunggu per orang. Jika enam penjual juga dapat mempersingkat durasi layanan 10%, waktu tunggu turun lagi sekitar 9,4 detik. Biaya perbaikan belum dimodelkan.
+
+Untuk komparasi GUI gunakan eksperimen satu antrean dalam `skenario.py`. Model dua tahap konter dan penjual dalam `simpy_kantin.py` merupakan eksperimen terpisah dengan parameter dan alur berbeda.
+
+| Skenario | Penjual | Layanan rata-rata (detik) | Tunggu ± CI 95% (menit) | Antrean (orang) | Utilisasi | Selesai/jam |
+|---|---:|---:|---:|---:|---:|---:|
+| S0 | 5 | 120 | 1,372 ± 0,333 | 2,923 | 82,93% | 124,79 |
+| S1 | 6 | 120 | 0,311 ± 0,058 | 0,660 | 69,23% | 125,02 |
+| S2 | 6 | 108 | 0,155 ± 0,027 | 0,328 | 62,36% | 125,17 |
+
+![Kinerja tiga skenario dalam 30 sesi sintetis](hasil/grafik_skenario.png)
+
+### Menjalankan eksperimen
+
+Jalankan dari direktori utama repositori dengan Python 3.12+ dan uv.
+
+```bash
+uv sync --locked
+uv run --locked python src/simulasi/skenario.py
+uv run --locked python -m unittest discover -s tests -v
+```
+
+Sebagai alternatif, jalankan sel **UAS** di akhir [notebook](src/simulasi/kantin.ipynb). Sel ini dapat dijalankan sendiri dari folder proyek atau folder notebook. Setiap eksekusi menulis ulang CSV sintetis dan hasil. Berkas observasi hanya dibaca.
+
+### Fase 1 · Observasi dan asumsi
+
+- [77 pengamatan](data/tabel_durasi.csv) mencatat lama kunjungan, hari dan kelompok jam. Berkas lama dengan 52 catatan merupakan bagian dari data ini. Jangan menggabungkan keduanya.
+- [15.133 masukan sintetis](data/kunjungan_sintetis.csv) mewakili 30 sesi Senin–Jumat dari 4 November sampai 15 Desember 2026. Tanggal hanya label replikasi. Setiap baris memuat sumber, tanggal, nomor sesi, ID dalam sesi, detik kedatangan sejak pukul 10.00 dan lama layanan dasar dalam detik. Tidak ada penambahan ukuran sampel lapangan.
+- S0 dan S1 memakai perkiraan 5–6 penjual. S2 mempertahankan 6 penjual dan mengalikan durasi layanan setiap orang dengan 0,9. Model mengasumsikan penjual setara, satu antrean FIFO, satu layanan per orang dan tidak ada pembatalan. Apabila pelanggan memilih warung tertentu, asumsi ini bisa membuat waktu tunggu terlalu rendah.
+- Sela kedatangan eksponensial rata-rata 28,8 detik memberi beban nominal sekitar 83% pada 5 penjual dengan rata-rata pelayanan 120 detik. Kedua rerata adalah asumsi eksperimen. Model meminjam bentuk log-normal dari kunjungan asli (σ = 0,810095) dan menetapkan μ = ln(120) − σ²/2. Ini menghindari penggunaan seluruh waktu kunjungan sebagai waktu layanan. Bentuk layanan sebenarnya belum diketahui.
+
+### Fase 2 · Model dan pengukuran
+
+[Model SimPy](src/simulasi/model_kantin.py) memproses kedatangan, permintaan satu penjual melalui `simpy.Resource`, waktu layanan dan keluar. [Pengendali eksperimen](src/simulasi/skenario.py) menghitung σ dari CSV asli dan menjalankan ketiga skenario dengan masukan yang sama per sesi. Seed kedatangan adalah 20261215 + 2 × nomor sesi (1–30), seed layanan satu angka lebih besar.
+
+Setiap sesi dimulai kosong tanpa pemanasan. Antrean dan utilisasi dihitung dari total detik menunggu dan detik sibuk dalam jendela 10.00–14.00, dibagi panjang sesi dan, untuk utilisasi, jumlah penjual. Throughput menghitung pengunjung yang selesai sebelum pukul 14.00 per jam. Pengunjung tersisa tetap dilayani agar waktu tunggu dan durasi kunjungan mencakup semua kedatangan sesi.
+
+### Fase 3 · Verifikasi dan interpretasi
+
+- [Pengujian](tests/test_kantin.py) mencakup FIFO, pelayanan paralel, batas jam tutup, validitas masukan, data, seed dan CI. Contoh satu penjual dengan waktu tiba 0, 2, 2 dan layanan 10, 8, 1 detik menghasilkan waktu tunggu 0, 8, 16 detik.
+- [90 hasil sesi](hasil/hasil_replikasi.csv) dan [ringkasan](hasil/ringkasan_skenario.csv) memuat rerata serta setengah lebar CI 95% untuk waktu tunggu dan penghematan berpasangan terhadap S0. Rumus CI adalah rerata ± 2,04523 × simpangan baku sampel / √30. CI mengukur ketidakpastian simulasi pada asumsi yang dipilih.
+- [Cek durasi](hasil/cek_durasi.csv) menunjukkan 201,89 detik pada S0 dibanding 153,23 detik pada data asli (+31,75%). Cakupan kunjungan lapangan dapat mencakup aktivitas tambahan. Ini pemeriksaan kewajaran terbatas karena bentuk distribusi berasal dari sampel yang sama. Validasi antrean memerlukan pengukuran waktu datang, mulai dan selesai layanan, serta jumlah penjual aktif.
+- [Uji sensitivitas](hasil/sensitivitas.csv) menunjukkan waktu tunggu S0 naik dari 0,139 menjadi 41,427 menit ketika permintaan naik dari 80 ke 200 orang per jam. Pada 200 orang per jam, permintaan melampaui kapasitas nominal S0 (150 orang per jam). Ukur laju kedatangan sebelum memakai hasil untuk keputusan operasional.
+
+### Fase 4 · Perbandingan GUI
+
+Ikuti [panduan Warteschlangensimulator](PANDUAN_GUI.md) untuk menjalankan model pembanding dan mengisi tabel Bab 6. Hasil GUI perlu diperoleh dari aplikasi tersebut.
+
+## Analisis awal · Durasi kunjungan hasil observasi
+
 Kantin FST menjadi tempat mahasiswa, staf, dosen, dan pengunjung fakultas membeli makan. Area makan di tempatnya terbatas, dan sebagian besar orang yang diamati membeli makanan dalam bungkus untuk dibawa keluar dari area kantin. Kajian ini mengolah 77 catatan kunjungan untuk menjawab empat hal: berapa lama orang biasanya berada di sana, seperti apa pola kunjungannya, distribusi apa yang paling cocok dengan pola itu, dan apakah pola tersebut dapat dipakai untuk membuat simulasi.
 
 ## Temuan Singkat
