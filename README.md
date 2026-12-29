@@ -51,12 +51,12 @@ Kecocokan diperiksa melalui log-likelihood, AIC/BIC, dan statistik Kolmogorov–
 
 **Tabel 2. Perbandingan kecocokan empat distribusi**
 
-| Model | Parameter hasil fit | Log-likelihood | AIC | BIC | KS D | p-value bootstrap KS |
-| --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Log-normal (`loc=0`) | `shape = 0,8101`; `scale = 111,14` | -455,774 | **915,548** | **920,236** | **0,0647** | 0,6037 |
-| Eksponensial (`loc=0`) | `scale = 153,23` | -464,461 | 930,923 | 933,266 | 0,1748 | 0,0010 |
-| Uniform | `loc = 14`; `scale = 516` | -480,950 | 965,900 | 970,588 | 0,4188 | 0,0005 |
-| Normal | `mean = 153,23`; `std = 129,73` | -483,901 | 971,802 | 976,489 | 0,1835 | 0,0005 |
+| Model | Parameter hasil fit | KS D | p-value bootstrap KS |
+| --- | --- | ---: | ---: |
+| Log-normal (`loc=0`) | `shape = 0,8101`; `scale = 111,14` |  **0,0647** | 0,6037 |
+| Eksponensial (`loc=0`) | `scale = 153,23`  | 0,1748 | 0,0010 |
+| Uniform | `loc = 14`; `scale = 516` | 0,4188 | 0,0005 |
+| Normal | `mean = 153,23`; `std = 129,73` |  0,1835 | 0,0005 |
 
 **Interpretasi.** Log-normal paling sesuai dalam perbandingan ini karena mempunyai AIC terendah dan statistik KS D terkecil. Hasil bootstrap KS juga tidak menolak log-normal pada taraf 5% (`p = 0,6037`), sedangkan normal, uniform, dan eksponensial standar ditolak oleh pemeriksaan tersebut (`p < 0,05`). Ini merupakan dukungan relatif untuk log-normal di antara empat kandidat, bukan bukti bahwa distribusi data pasti log-normal.
 Pola data tetap didominasi durasi singkat: 53 dari 77 kunjungan selesai dalam 3 menit atau kurang, sementara 12 kunjungan melewati 5 menit. Enam kunjungan berada di kisaran 8 menit dan termasuk pencilan menurut batas IQR 6 menit 36 detik. Kelompok tersebut berkontribusi pada ekor kanan yang panjang dan perlu dipertahankan dalam analisis karena memang diamati di lapangan.

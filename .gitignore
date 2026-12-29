@@ -28,3 +28,5 @@ htmlcov/
 Thumbs.db
 
 latar_belakang.md
+output/
+.mineru-service.lock
