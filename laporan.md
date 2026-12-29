@@ -1,9 +1,9 @@
 # LAPORAN PROJECT UAS
 **Mata Kuliah Pemodelan dan Simulasi**
 
-**Judul:** Simulasi Antrean dan Pelayanan di Kantin Fakultas Sains dan Teknologi Menggunakan SimPy dan [Nama Tool GUI]
+**Judul:** Simulasi Antrean dan Pelayanan di Kantin Fakultas Sains dan Teknologi Menggunakan SimPy dan Warteschlangensimulator
 
-*Komparasi Pendekatan Coding (SimPy) dan Tools Simulasi ([Nama Tool GUI])*
+*Komparasi Pendekatan Coding (SimPy) dan Tools Simulasi (Warteschlangensimulator)*
 
 **Kelas:** [A / D] · **Kelompok:** [Nomor]
 
@@ -27,37 +27,37 @@ Dosen Pengampu: Juri Pebrianto
 
 ### 1.1 Latar Belakang
 
-Kantin Fakultas Sains dan Teknologi (FST) UIN Syarif Hidayatullah Jakarta melayani mahasiswa, staf, dosen, serta pengunjung fakultas pada jam perkuliahan dan jam istirahat. Area makan di tempat di kantin ini berukuran terbatas, sehingga sebagian besar pengunjung membeli makanan dalam bungkus lalu membawanya keluar area kantin. Kondisi ini membuat kelancaran alur pelayanan di konter dan stan penjual menjadi faktor utama agar tidak terjadi penumpukan pengunjung.
+Kantin Fakultas Sains dan Teknologi (FST) UIN Syarif Hidayatullah Jakarta melayani mahasiswa, staf, dosen, serta pengunjung fakultas pada jam perkuliahan dan jam istirahat. Area makan di tempat di kantin ini berukuran terbatas, sehingga sebagian besar pengunjung membeli makanan dalam bungkus lalu membawanya keluar area kantin. Kondisi tersebut menuntut kapasitas pelayanan penjual yang memadai agar antrean tidak menumpuk pada jam sibuk.
 
-Berdasarkan observasi awal terhadap 77 kunjungan di Kantin FST (`data/tabel_durasi.csv`), lama kunjungan didominasi durasi singkat dengan nilai tengah 1 menit 47 detik (107 detik); sebanyak 55,8% kunjungan selesai dalam 2 menit dan 68,8% selesai dalam 3 menit. Namun, rata-rata lama kunjungan lebih tinggi, yaitu 2 menit 33 detik (153,23 detik), karena terdapat 12 kunjungan yang melewati 5 menit dan 6 kunjungan di kisaran 8 menit (482–530 detik). Pola menurut jam pengamatan juga menunjukkan durasi kunjungan pada pukul 12.00 (rata-rata 3 menit 16 detik; median 2 menit 17 detik) jauh lebih panjang dibandingkan pukul 10.00 (rata-rata 2 menit 8 detik; median 1 menit 39 detik) maupun pukul 15.00 (rata-rata 1 menit 36 detik; median 1 menit 2 detik).
+Berdasarkan observasi awal terhadap 77 kunjungan di Kantin FST (`data/tabel_durasi.csv`), lama kunjungan didominasi durasi singkat dengan nilai tengah 1 menit 47 detik (107 detik); sebanyak 55,8% kunjungan selesai dalam 2 menit dan 68,8% selesai dalam 3 menit. Namun, rata-rata lama kunjungan lebih tinggi, yaitu 2 menit 33 detik (153,23 detik), karena terdapat 12 kunjungan yang melewati 5 menit dan 6 kunjungan di kisaran 8 menit (482–530 detik). Pola menurut jam pengamatan juga menunjukkan durasi kunjungan pada pukul 12.00 (rata-rata 3 menit 16 detik; median 2 menit 17 detik) lebih panjang dibandingkan pukul 10.00 (rata-rata 2 menit 8 detik; median 1 menit 39 detik) maupun pukul 15.00 (rata-rata 1 menit 36 detik; median 1 menit 2 detik).
 
-Data durasi kunjungan saja belum cukup untuk menilai panjang antrean, waktu tunggu, tingkat utilisasi pelayan, maupun dampak penambahan konter saat beban pengunjung meningkat. Oleh karena itu, diperlukan pemodelan dan simulasi antrean dua tahap (konter dan stan penjual) untuk mengevaluasi kinerja sistem pelayanan kantin pada berbagai skenario beban. Selain membangun model berbasis kode dengan SimPy (Python), kajian ini membandingkannya dengan pendekatan berbasis antarmuka grafis (*GUI simulation tool*) agar keunggulan dan keterbatasan kedua pendekatan dapat dinilai secara objektif.
+Data lama kunjungan saja belum cukup untuk mengukur panjang antrean, waktu tunggu, utilisasi penjual, maupun dampak penambahan jumlah penjual dan percepatan layanan. Oleh karena itu, kajian ini membangun model simulasi antrean satu baris bersama (FIFO) untuk membandingkan tiga skenario kapasitas dan efisiensi layanan: acuan 5 penjual (`S0`), penambahan menjadi 6 penjual (`S1`), serta 6 penjual dengan percepatan waktu layanan 10% (`S2`), beserta uji sensitivitas laju kedatangan. Model yang sama dibangun pada dua pendekatan berbeda, yaitu pendekatan *coding* menggunakan **SimPy** (Python) dan perangkat simulasi berbasis GUI menggunakan **Warteschlangensimulator**, guna membandingkan kesesuaian hasil serta proses pengembangannya.
 
 ### 1.2 Rumusan Masalah
 
 1. Bagaimana karakteristik distribusi lama kunjungan pengunjung di Kantin FST berdasarkan data observasi?
-2. Berapa estimasi waktu tunggu, panjang antrean, utilisasi konter dan penjual, serta *throughput* sistem pelayanan Kantin FST pada berbagai skenario jumlah konter dan beban kedatangan?
-3. Seberapa efektif penambahan kapasitas konter (dari 1 konter menjadi 2 konter dengan 6 penjual) dalam menurunkan antrean dan waktu tunggu pada beban ramai?
-4. Bagaimana perbandingan hasil dan proses pengembangan model simulasi yang sama antara pendekatan *coding* (SimPy) dan perangkat simulasi berbasis GUI ([Nama Tool GUI])?
+2. Berapa estimasi waktu tunggu, panjang antrean, utilisasi penjual, dan *throughput* Kantin FST pada kondisi acuan 5 penjual (`S0`) dalam horizon operasi 4 jam (pukul 10.00–14.00)?
+3. Seberapa efektif penambahan kapasitas menjadi 6 penjual (`S1`) dan percepatan durasi layanan sebesar 10% (`S2`) dalam menurunkan waktu tunggu dan antrean, serta bagaimana kepekaan sistem terhadap perubahan laju kedatangan (80, 125, 150, dan 200 pengunjung/jam)?
+4. Bagaimana perbandingan hasil dan proses pengembangan model simulasi yang sama antara pendekatan *coding* (SimPy) dan perangkat GUI (Warteschlangensimulator)?
 
 ### 1.3 Tujuan
 
-1. Mengidentifikasi distribusi probabilitas yang paling sesuai untuk memodelkan durasi kunjungan di Kantin FST melalui pengujian kecocokan (*goodness-of-fit*).
-2. Membangun model simulasi kejadian diskrit untuk mengukur waktu tunggu, panjang antrean, utilisasi pelayan, dan *throughput* pada sistem pelayanan konter dan stan penjual Kantin FST.
-3. Mengevaluasi dampak perubahan kapasitas konter (1 konter vs 2 konter) dan perbedaan pola durasi antar jendela jam terhadap kinerja pelayanan kantin.
-4. Membandingkan pendekatan berbasis kode (SimPy) dan perangkat simulasi GUI ([Nama Tool GUI]) dari sisi kesesuaian hasil maupun pengalaman pengembangan model.
+1. Mengidentifikasi distribusi probabilitas yang paling sesuai untuk menggambarkan bentuk sebaran durasi kunjungan di Kantin FST melalui pengujian kecocokan (*goodness-of-fit*).
+2. Membangun model simulasi kejadian diskrit untuk mengevaluasi waktu tunggu, panjang antrean, utilisasi penjual, dan *throughput* pada skenario acuan `S0` (5 penjual).
+3. Membandingkan efektivitas skenario perbaikan `S1` (6 penjual) dan `S2` (6 penjual dengan percepatan layanan 10%) serta menguji sensitivitas sistem pada empat tingkat laju kedatangan.
+4. Membandingkan pendekatan berbasis kode (SimPy) dan perangkat simulasi GUI (Warteschlangensimulator) dari sisi akurasi hasil maupun pengalaman pengembangan model.
 
 ### 1.4 Batasan dan Asumsi
 
 | Aspek | Batasan / Asumsi yang Ditetapkan |
 | --- | --- |
-| Lokasi & cakupan data | Pengamatan dilakukan di Kantin FST pada empat hari (Senin, Selasa, Kamis, Jumat) dan tiga jendela waktu (pukul 10.00, 12.00, dan 15.00) dengan total 77 catatan (`data/tabel_durasi.csv`). |
-| Entitas yang dimodelkan | Pengunjung dianggap homogen (tidak dibedakan antara mahasiswa, dosen, staf, atau tamu, maupun jenis pesanan dibungkus dan makan di tempat). |
-| Alur & disiplin antrean | Setiap pengunjung mengikuti alur berurutan dari kedatangan, antrean konter, layanan konter, menuju penjual, layanan penjual, lalu keluar dengan disiplin antrean FIFO (*First-In, First-Out*). Tidak ada pengunjung yang membatalkan antrean (*balking/reneging*). |
-| Kapasitas pelayan | Konter dimodelkan berkapasitas 1 atau 2 pelayan identik; stan penjual dimodelkan sebanyak 6 pelayan identik dalam satu antrean bersama (FIFO). |
-| Proses kedatangan | Karena dataset observasi hanya mencatat total durasi kunjungan dan belum mencatat waktu kedatangan aktual, kedatangan pengunjung dimodelkan sebagai proses Poisson (waktu antar-kedatangan berdistribusi eksponensial) dengan laju skenario per jam. |
-| Pembagian durasi layanan | Total durasi kunjungan hasil *fitting* distribusi dari dataset dipakai sebagai proksi waktu layanan gabungan, lalu dibagi secara proporsional antara konter dan stan penjual sesuai parameter skenario karena waktu tunggu dan waktu layanan tidak tercatat terpisah saat observasi. |
-| Horizon simulasi | Simulasi bersifat *terminating simulation* dengan jendela operasi 2 jam per replikasi dan dijalankan dalam beberapa replikasi independen. |
+| Lokasi & cakupan observasi | Pengamatan dilakukan di Kantin FST pada empat hari (Senin, Selasa, Kamis, Jumat) dan tiga jendela waktu (pukul 10.00, 12.00, dan 15.00) dengan total 77 catatan (`data/tabel_durasi.csv`). |
+| Entitas yang dimodelkan | Pengunjung dianggap homogen (satu tipe pelanggan), tanpa pembedaan status pengunjung, jenis menu, prioritas khusus, ukuran *batch* (>1), maupun pembatalan antrean (*balking/reneging*). |
+| Struktur antrean hipotetis | Model menggunakan **satu antrean bersama FIFO** (*single pooled queue*) berkapasitas tidak dibatasi dengan **satu penjual per pelanggan**. Di lapangan, penjual dapat memiliki menu dan antrean masing-masing sehingga model ini merupakan eksperimen kapasitas hipotetis. |
+| Kapasitas pelayan & skenario | Tiga skenario utama yang diuji: `S0` (5 penjual, rerata layanan target 120 detik), `S1` (6 penjual, rerata layanan target 120 detik), dan `S2` (6 penjual, rerata layanan target 108 detik atau lebih cepat 10% dari `S1`). |
+| Proses kedatangan (asumsi) | Karena dataset observasi tidak mencatat waktu kedatangan, sela antar-kedatangan dimodelkan berdistribusi eksponensial (proses Poisson) dengan rerata utama **28,8 detik** (`125` pengunjung/jam) dan uji sensitivitas pada **80, 125, 150, dan 200 pengunjung/jam** (sela rerata 45; 28,8; 24; dan 18 detik). |
+| Waktu layanan (terpisah dari durasi kunjungan) | Dataset observasi hanya mencatat durasi total kunjungan (bukan waktu layanan murni). Karena itu, hanya parameter bentuk (`σ = 0,810095`, simpangan baku logaritma durasi) yang diturunkan dari observasi, sedangkan rerata waktu layanan diasumsikan terpisah sebesar **120 detik** (`S0` dan `S1`) atau **108 detik** (`S2`). Waktu persiapan, perpindahan, dan pascalayanan diasumsikan nol. |
+| Horizon, aturan berhenti, & replikasi | Simulasi dimulai dalam keadaan kosong tanpa periode pemanasan (*warm-up = 0*) selama horizon **4 jam (`14.400` detik, pukul 10.00–14.00)**. Kedatangan dihentikan saat detik `14.400`, sedangkan pelanggan yang sudah masuk tetap dilayani sampai keluar. Dijalankan **30 replikasi independen** (diberi label tanggal sintetis hari kerja Senin–Jumat yang berakhir `2026-12-15`) dengan aliran bilangan acak berpasangan (*Common Random Numbers*) lintas skenario. |
 
 ---
 
@@ -67,44 +67,43 @@ Data durasi kunjungan saja belum cukup untuk menilai panjang antrean, waktu tung
 
 | Komponen | Deskripsi |
 | --- | --- |
-| Lokasi & waktu pengamatan | Kantin FST UIN Syarif Hidayatullah Jakarta; pengamatan pada hari Senin, Selasa, Kamis, dan Jumat pada jendela pukul 10.00, 12.00, dan 15.00. |
-| Entitas | Pengunjung kantin (mayoritas mahasiswa, disertai staf, dosen, dan pengunjung fakultas). |
-| Pelayan (*resource*) | Konter pelayanan (1 atau 2 konter) dan stan penjual makanan/minuman (6 penjual). |
-| Antrean & disiplin | Dua titik antrean berurutan (antrean konter dan antrean menuju penjual), masing-masing berkapasitas tidak dibatasi dengan disiplin FIFO. |
-| Kejadian (*event*) | Pengunjung datang (`arrival`), masuk antrean konter (`antre_konter`), mulai dilayani konter (`dilayani_konter`), selesai dari konter (`selesai_konter`), menuju/mengantre penjual (`menuju_penjual`), mulai dilayani penjual (`dilayani_penjual`), selesai dilayani penjual (`selesai_penjual`), dan keluar kantin (`depart`). |
-| Ukuran kinerja | Rata-rata waktu tunggu konter beserta interval kepercayaan 95% (menit), rata-rata waktu tunggu penjual (menit), rata-rata panjang antrean konter, utilisasi konter (%), utilisasi penjual (%), dan *throughput* (pengunjung/jam). |
+| Lokasi & waktu | Kantin FST UIN Syarif Hidayatullah Jakarta; pengamatan pada Senin, Selasa, Kamis, dan Jumat (pukul 10.00, 12.00, dan 15.00); sesi simulasi merepresentasikan 4 jam operasi (10.00–14.00). |
+| Entitas | Pengunjung kantin (satu tipe pelanggan: mahasiswa, staf, dosen, dan pengunjung fakultas). |
+| Pelayan (*resource*) | Grup penjual berkapasitas **5 penjual** (`S0`) atau **6 penjual** (`S1` dan `S2`), dengan aturan satu penjual melayani satu pengunjung. |
+| Antrean & disiplin | Satu antrean bersama dengan disiplin **FIFO** (*First-In, First-Out*) dan kapasitas antrean tak terbatas. |
+| Kejadian (*event*) | Pengunjung datang (`datang`), mulai dilayani penjual (`mulai`), selesai layanan dan keluar sistem (`keluar`), serta penutupan kedatangan pada akhir sesi (`t = 14.400` detik). |
+| Ukuran kinerja | (1) Rata-rata waktu tunggu dalam menit beserta CI 95% (Student-t, `df = 29`, `t = 2,04523`), mencakup nilai nol dan pengunjung yang mulai dilayani setelah tutup; (2) rata-rata panjang antrean berbobot waktu selama `14.400` detik (orang, tidak termasuk yang sedang dilayani); (3) utilisasi penjual (%) sampai jam tutup; (4) *throughput* (pengunjung yang keluar **sebelum** detik `14.400` dibagi 4 jam); serta (5) rata-rata durasi kunjungan total (detik) sebagai pemeriksaan kewajaran terhadap observasi. |
 
 ### 2.2 Model Konseptual
 
-Alur perpindahan entitas di dalam sistem pelayanan Kantin FST terdiri atas enam tahap berurutan dari kedatangan hingga keluar area kantin.
+Alur perpindahan entitas pada sistem pelayanan Kantin FST dimodelkan sebagai sistem antrean multi-pelayan (*M/G/c*) satu antrean bersama, sebagaimana diimplementasikan pada `src/simulasi/model_kantin.py` dan direplikasi pada `PANDUAN_GUI.md`.
 
 ```mermaid
 flowchart LR
-    A["1. Datang"] --> B["2. Antri Konter (FIFO)"]
-    B --> C["3. Dilayani Konter (1–2 konter)"]
-    C --> D["4. Menuju Penjual (FIFO)"]
-    D --> E["5. Dilayani Penjual (6 stan)"]
-    E --> F["6. Pergi"]
+    A["Source · Pengunjung Datang"] --> B["Antrean Bersama (FIFO)"]
+    B --> C["Pelayanan Penjual (5 atau 6 penjual)"]
+    C --> D["Exit · Selesai & Keluar"]
 ```
 
-*Gambar 2.1 Diagram model konseptual alur pelayanan Kantin FST*
+*Gambar 2.1 Diagram model konseptual antrean satu baris bersama (FIFO) Kantin FST*
 
-Ringkasan peran tiap tahap pada model konseptual:
+Ringkasan rancangan skenario yang dimodelkan pada sistem tersebut:
 
-1. **Datang:** Pengunjung memasuki area kantin berdasarkan waktu antar-kedatangan yang dibangkitkan oleh proses kedatangan.
-2. **Antri Konter:** Pengunjung menunggu giliran dengan urutan FIFO apabila seluruh konter sedang melayani pengunjung lain.
-3. **Dilayani Konter:** Pengunjung dilayani oleh salah satu dari 1 atau 2 konter yang tersedia selama porsi waktu layanan konter.
-4. **Menuju Penjual:** Setelah selesai di konter, pengunjung berpindah menuju area stan penjual dan menunggu apabila keenam penjual sedang sibuk.
-5. **Dilayani Penjual:** Pengunjung dilayani oleh salah satu dari 6 stan penjual selama sisa porsi waktu layanan.
-6. **Pergi:** Setelah pelayanan selesai, pengunjung meninggalkan sistem dan tercatat sebagai entitas selesai (*throughput*).
+| Skenario | Jumlah Penjual | Faktor Layanan | Rerata Target Layanan | Tujuan Evaluasi |
+| --- | ---: | ---: | ---: | --- |
+| `S0` | 5 | `1,0` | 120 detik | Kondisi acuan berdasarkan batas bawah perkiraan jumlah penjual. |
+| `S1` | 6 | `1,0` | 120 detik | Menguji dampak penambahan kapasitas ke batas atas perkiraan (6 penjual). |
+| `S2` | 6 | `0,9` | 108 detik | Menguji dampak kombinasi 6 penjual dan percepatan waktu layanan 10% dibanding `S1`. |
+
+Selain ketiga skenario utama pada laju kedatangan `125` pengunjung/jam (`ANTAR_DATANG = 28,8` detik), rancangan eksperimen pada `src/simulasi/skenario.py` juga menyertakan uji sensitivitas untuk melihat perilaku `S0`, `S1`, dan `S2` pada laju kedatangan `80`, `125`, `150`, dan `200` pengunjung/jam.
 
 ### 2.3 Paradigma Simulasi
 
-Penelitian ini menggunakan paradigma **Discrete-Event Simulation (DES)** atau simulasi kejadian diskrit. Pemilihan DES didasarkan pada karakteristik sistem pelayanan Kantin FST sebagai berikut:
+Penelitian ini menggunakan paradigma **Discrete-Event Simulation (DES)** atau simulasi kejadian diskrit. Pemilihan DES didasarkan pada sifat sistem Kantin FST sebagai berikut:
 
-- **Perubahan status terjadi pada titik waktu diskrit:** Jumlah orang dalam antrean dan status ketersediaan konter atau penjual hanya berubah ketika terjadi kejadian spesifik (kedatangan, mulai layanan, dan selesai layanan), bukan secara kontinu setiap pecahan detik.
-- **Fokus pada antrean dan sumber daya terbatas:** DES dirancang secara langsung untuk memodelkan perebutan sumber daya berkapasitas tetap (*resource*) seperti konter dan stan penjual serta menghitung waktu tunggu, panjang antrean, utilisasi, dan *throughput*.
-- **Lebih tepat dibanding paradigma lain untuk rumusan masalah ini:** *System Dynamics* lebih cocok untuk aliran agregat kontinu tingkat makro, *Monte Carlo* statis hanya membangkitkan sampel durasi tanpa memodelkan interaksi antrean antar pengunjung, sedangkan *Agent-Based Modeling* memerlukan aturan interaksi spasial individu yang belum didukung oleh data observasi yang tersedia.
+- **Perubahan status terjadi pada waktu diskrit:** Jumlah pengunjung yang mengantre dan jumlah penjual yang sibuk hanya berubah saat terjadi kejadian tertentu (kedatangan pengunjung, mulai pelayanan, selesai pelayanan, dan penutupan jam kedatangan).
+- **Sesuai untuk analisis antrean dan kapasitas pelayan:** DES memungkinkan pencatatan waktu tunggu per pengunjung, integrasi panjang antrean berbobot waktu, utilisasi pelayan selama horizon 4 jam, serta penerapan teknik *Common Random Numbers* agar pembandingan `S0`, `S1`, dan `S2` memakai urutan kedatangan yang identik per replikasi.
+- **Lebih tepat dibanding paradigma lain untuk kajian ini:** *Monte Carlo* statis hanya mensimulasikan sebaran durasi tanpa interaksi antrean; *System Dynamics* berfokus pada aliran kontinu tingkat makro; sedangkan *Agent-Based Modeling* membutuhkan data perilaku individu dan tata ruang detail yang belum tercatat dalam observasi.
 
 ---
 
@@ -114,16 +113,17 @@ Penelitian ini menggunakan paradigma **Discrete-Event Simulation (DES)** atau si
 
 | Aspek | Keterangan |
 | --- | --- |
-| Metode | Observasi langsung lama keberadaan pengunjung di area Kantin FST (pencatatan durasi dalam format menit dan detik). |
+| Metode | Observasi langsung lama keberadaan pengunjung di area Kantin FST (pencatatan durasi dalam satuan menit dan detik). |
 | Jadwal pengambilan | Empat hari pengamatan (Senin, Selasa, Kamis, dan Jumat) pada tiga jendela waktu: pukul 10.00, 12.00, dan 15.00 ([lengkapi tanggal observasi]). |
 | Jumlah observasi | 52 catatan pada berkas awal (`data/data_durasi.csv`) dan 77 catatan pada berkas lengkap (`data/tabel_durasi.csv`). |
 | Variabel yang dicatat | Lama kunjungan (`Durasi`), hari pengamatan (`Hari`), dan jendela jam pengamatan (`Jam` / `Waktu`). |
-| Catatan keterbatasan data | Waktu kedatangan per individu, waktu mulai/selesai layanan terpisah, dan kategori pengunjung (makan di tempat vs bungkus) tidak dicatat. |
-| Lokasi file di proyek / Drive | `data/data_durasi.csv`, `data/tabel_durasi.csv`, dan notebook pengolahan `src/simulasi/kantin.ipynb` ([tautan folder Drive]). |
+| Data masukan sintetis | Untuk keperluan simulasi 30 sesi berpasangan, `src/simulasi/skenario.py` juga menghasilkan berkas `data/kunjungan_sintetis.csv` (`sumber = "SINTETIS"`) yang terpisah dari 77 data observasi asli. |
+| Catatan keterbatasan data | Waktu kedatangan per pengunjung, waktu tunggu aktual, waktu layanan murni, dan jenis pesanan tidak dicatat selama observasi. |
+| Lokasi file di proyek / Drive | `data/data_durasi.csv`, `data/tabel_durasi.csv`, `src/simulasi/kantin.ipynb`, `src/simulasi/model_kantin.py`, dan `src/simulasi/skenario.py` ([tautan folder Drive]). |
 
 ### 3.2 Struktur Dataset Raw
 
-Proyek memuat dua berkas CSV di folder `data/`: berkas pengumpulan awal `data/data_durasi.csv` (52 baris) dan berkas gabungan lengkap `data/tabel_durasi.csv` (77 baris) yang menambahkan 25 catatan pada hari Kamis (16 catatan pada `JAM 10` dan 9 catatan pada `JAM 12`). Analisis utama menggunakan `data/tabel_durasi.csv` dengan struktur kolom berikut:
+Folder `data/` memuat dua berkas observasi asli: berkas pengumpulan awal `data/data_durasi.csv` (52 baris) dan berkas lengkap `data/tabel_durasi.csv` (77 baris) yang menambahkan 25 catatan hari Kamis (16 catatan pada `JAM 10` dan 9 catatan pada `JAM 12`). Pengolahan dan pemodelan input memakai `data/tabel_durasi.csv` dengan struktur kolom berikut:
 
 | Kolom | Tipe Awal | Contoh Nilai | Keterangan |
 | --- | --- | --- | --- |
@@ -133,17 +133,17 @@ Proyek memuat dua berkas CSV di folder `data/`: berkas pengumpulan awal `data/da
 
 ### 3.3 Data Cleaning dan Preprocessing
 
-Pengolahan data dilakukan pada `src/simulasi/kantin.ipynb` menggunakan Python (`pandas`, `numpy`, `re`) serta digunakan ulang pada fungsi `konversi_durasi()` di `src/simulasi/simpy_kantin.py`.
+Pembersihan dan pemeriksaan data dilakukan pada `src/simulasi/kantin.ipynb` (analisis eksploratif & uji distribusi) serta diulang secara ketat pada fungsi `observasi()` di `src/simulasi/skenario.py` (validasi format penuh dengan *regex* dan pemeriksaan nilai durasi > 0).
 
 | No | Masalah yang Ditemukan | Tindakan | Baris Terdampak |
 | --- | --- | --- | --- |
 | 1 | Data kosong (*missing values*) | Pemeriksaan `df.info()` pada seluruh kolom; tidak ditemukan nilai kosong sehingga tidak ada baris yang dihapus. | 0 dari 77 |
-| 2 | Perbedaan nama kolom & kelengkapan berkas | Menyatukan analisis pada `data/tabel_durasi.csv` (77 baris, kolom `Waktu`) yang menggabungkan 52 baris awal (`data/data_durasi.csv`, kolom `Jam`) dan 25 catatan tambahan hari Kamis. | 25 baris tambahan |
-| 3 | Format teks durasi tidak seragam (`"53 detik"`, `"1 menit"`, `"5 menit 06 detik"`) | Konversi seluruh teks durasi menjadi angka bulat dalam satuan **detik** (`int64`) memakai ekspresi reguler (`menit * 60 + detik`) melalui fungsi `konversi_durasi()`. | 77 dari 77 |
-| 4 | Pencilan (*outlier*) pada ekor kanan | Deteksi dengan metode IQR (`Q1 = 61` dtk, `Q3 = 195` dtk, `IQR = 134` dtk, batas atas `Q3 + 1,5 × IQR = 396` dtk atau 6 menit 36 detik). Ditemukan 6 kunjungan antara 482–530 detik (8 menit 2 detik hingga 8 menit 50 detik). Keenam data **tetap dipertahankan** karena merupakan kejadian nyata di lapangan, bukan kesalahan pencatatan. | 6 baris (dipertahankan) |
-| 5 | Tidak adanya kolom waktu antar-kedatangan dan pemisahan waktu layanan | Tidak dapat diturunkan langsung dari dataset; dicatat secara eksplisit sebagai batasan data dan ditangani lewat parameter skenario pada tahap pemodelan. | – |
+| 2 | Perbedaan nama kolom & kelengkapan berkas | Menyatukan analisis pada `data/tabel_durasi.csv` (77 baris, kolom `Waktu`) yang menggabungkan 52 baris awal (`data/data_durasi.csv`, kolom `Jam`) dengan 25 catatan tambahan hari Kamis. | 25 baris tambahan |
+| 3 | Format teks durasi tidak seragam (`"53 detik"`, `"1 menit"`, `"5 menit 06 detik"`) | Parsing seluruh teks durasi menjadi bilangan bulat dalam satuan **detik** (`int64`, `menit * 60 + detik`) dengan validasi pola ketat dan memastikan setiap nilai > 0. | 77 dari 77 |
+| 4 | Pencilan (*outlier*) pada ekor kanan | Deteksi dengan metode IQR (`Q1 = 61` dtk, `Q3 = 195` dtk, `IQR = 134` dtk, batas atas `Q3 + 1,5 × IQR = 396` dtk atau 6 menit 36 detik). Ditemukan 6 kunjungan antara 482–530 detik (8 menit 2 detik hingga 8 menit 50 detik). Keenam catatan **tetap dipertahankan** karena merupakan kejadian nyata di lapangan. | 6 baris (dipertahankan) |
+| 5 | Ketiadaan kolom waktu antar-kedatangan dan waktu layanan terpisah | Tidak dapat diturunkan langsung dari observasi; ditangani dengan memisahkan parameter bentuk sebaran (`σ` dari data asli) dan asumsi rerata antar-kedatangan serta rerata waktu layanan pada tahap pemodelan. | – |
 
-Ringkasan jumlah data: **77 baris raw → 77 baris bersih** (seluruh baris valid dan positif setelah konversi ke detik; kode pengolahan lengkap tersedia di `src/simulasi/kantin.ipynb`).
+Ringkasan jumlah data: **77 baris raw → 77 baris bersih** (seluruh baris valid dan positif; kode pengolahan tersedia pada `src/simulasi/kantin.ipynb` dan fungsi `observasi()` pada `src/simulasi/skenario.py`).
 
 Daftar 6 kunjungan yang melewati batas kewajaran IQR (`> 396` detik):
 
@@ -176,7 +176,7 @@ Proporsi kumulatif lama kunjungan:
 | ≤ 5 menit (300 detik) | 65 | 84,4% |
 | > 5 menit (300 detik) | 12 | 15,6% |
 
-Sebaran data menceng ke kanan (*right-skewed*): mayoritas kunjungan berlangsung singkat (setengahnya selesai dalam 1 menit 47 detik), tetapi ekor kanan memanjang hingga 8 menit 50 detik dengan celah kosong di rentang 6 hingga 8 menit.
+Sebaran data menceng ke kanan (*right-skewed*): setengah kunjungan selesai dalam 1 menit 47 detik atau kurang, sedangkan ekor kanan memanjang hingga 8 menit 50 detik dengan celah kosong di rentang 6 hingga 8 menit.
 
 #### b. Ringkasan Menurut Hari dan Jam Pengamatan
 
@@ -193,7 +193,7 @@ Sebaran data menceng ke kanan (*right-skewed*): mayoritas kunjungan berlangsung 
 | JAM 12 | 33 | 195,79 | 137,0 | 152,27 | 42 | 518 | 39,4% | 8 |
 | JAM 15 | 9 | 96,44 | 62,0 | 92,78 | 14 | 306 | 77,8% | 1 |
 
-Sebaran sampel antar hari dan jam belum merata: Kamis menyumbang 41 catatan (24 di antaranya pada `JAM 12`), sedangkan Jumat hanya 5 catatan dan `JAM 15` hanya 9 catatan (6 di antaranya seluruh data hari Senin). Karena itu, jumlah catatan menunjukkan ukuran sampel observasi, bukan volume kedatangan. Sinyal terkuat dari data adalah `JAM 12` memiliki durasi kunjungan lebih panjang serta memuat 8 dari 12 kunjungan > 5 menit dan 5 dari 6 pencilan sekitar 8 menit.
+Jumlah catatan antar hari dan jam belum merata (Kamis 41 catatan, Selasa 25, Senin 6, Jumat 5; `JAM 10` 35, `JAM 12` 33, `JAM 15` 9), sehingga angka tersebut menunjukkan jumlah sampel observasi, bukan volume kedatangan. Sinyal terkuat dari data adalah `JAM 12` memiliki durasi lebih panjang serta memuat 8 dari 12 kunjungan > 5 menit dan 5 dari 6 pencilan sekitar 8 menit.
 
 | *[Tempel histogram & boxplot distribusi lama kunjungan dari `src/simulasi/kantin.ipynb` di sini]* |
 | --- |
@@ -204,7 +204,7 @@ Sebaran sampel antar hari dan jam belum merata: Kamis menyumbang 41 catatan (24 
 
 #### a. Perbandingan Empat Kandidat Distribusi Durasi (`n = 77`)
 
-Pengujian kecocokan dilakukan terhadap empat kandidat distribusi menggunakan *Maximum Likelihood Estimation* (MLE), kriteria informasi AIC/BIC, serta uji Kolmogorov–Smirnov (KS) dengan **parametric bootstrap 2.000 replikasi** (parameter diestimasi ulang pada tiap replikasi). Log-normal dan eksponensial dibatasi pada `loc = 0` agar tidak menggunakan pergeseran lokasi.
+Pengujian kecocokan dilakukan terhadap empat kandidat distribusi pada `src/simulasi/kantin.ipynb` menggunakan *Maximum Likelihood Estimation* (MLE), kriteria AIC/BIC, serta uji Kolmogorov–Smirnov (KS) dengan **parametric bootstrap 2.000 replikasi** (parameter diestimasi ulang pada tiap replikasi). Log-normal dan eksponensial dibatasi pada `loc = 0`.
 
 | Distribusi | Parameter Hasil Fit | Log-likelihood | AIC | BIC | KS `D` | p-value Bootstrap KS |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
@@ -215,23 +215,25 @@ Pengujian kecocokan dilakukan terhadap empat kandidat distribusi menggunakan *Ma
 
 **Alasan pemilihan distribusi:**
 
-- **Log-normal (`loc = 0`) terpilih** karena menghasilkan nilai AIC terendah (`915,55`), BIC terendah (`920,24`), dan jarak kumulatif KS `D` terkecil (`0,0647`).
-- Pada taraf signifikansi 5%, uji bootstrap KS tidak menolak distribusi log-normal (`p = 0,6037`), sedangkan eksponensial (`p = 0,0010`), normal (`p = 0,0005`), dan uniform (`p = 0,0005`) ditolak.
-- Bentuk distribusi log-normal yang bernilai positif dan menceng ke kanan selaras dengan karakteristik empiris data (dominan kunjungan singkat dengan ekor kanan panjang). Nilai `p` bootstrap yang tidak kecil diartikan sebagai dukungan relatif terbaik di antara empat kandidat pada sampel `n = 77`, bukan bukti mutlak bahwa mekanisme nyata pasti mengikuti log-normal.
+- **Log-normal (`loc = 0`) terpilih** karena memiliki AIC terendah (`915,55`), BIC terendah (`920,24`), dan statistik KS `D` terkecil (`0,0647`).
+- Pada taraf signifikansi 5%, uji bootstrap KS tidak menolak log-normal (`p = 0,6037`), sedangkan eksponensial (`p = 0,0010`), normal (`p = 0,0005`), dan uniform (`p = 0,0005`) ditolak.
+- Bentuk log-normal yang bernilai positif dan menceng ke kanan sesuai dengan karakter data empiris. Hasil ini menjadi dukungan relatif terbaik di antara empat kandidat pada sampel `n = 77`, bukan kepastian mutlak atas distribusi populasi.
 
 | *[Tempel grafik diagnostik perbandingan empat distribusi (PDF, CDF, Q–Q plot) dari `src/simulasi/kantin.ipynb` di sini]* |
 | --- |
 
 *Gambar 3.2 Perbandingan kurva diagnostik empat kandidat distribusi terhadap data observasi*
 
-#### b. Ringkasan Parameter Input untuk Pemodelan Simulasi
+#### b. Parameter Input yang Digunakan pada Model Simulasi
 
-Selain parameter gabungan (`n = 77`), parameter log-normal (`loc = 0`) juga diestimasi secara terpisah untuk dua jendela waktu dengan sampel memadai (`JAM 10` dan `JAM 12`; `JAM 15` tidak dimodelkan tersendiri karena hanya memiliki 9 catatan).
+Berdasarkan hasil *input modeling* di atas serta rancangan pada `src/simulasi/model_kantin.py`, `src/simulasi/skenario.py`, dan `PANDUAN_GUI.md`, parameter input untuk SimPy dan Warteschlangensimulator ditetapkan secara konsisten sebagai berikut:
 
-| Variabel Input | Sumber | Distribusi Terpilih | Parameter |
-| --- | --- | --- | --- |
-| Durasi kunjungan gabungan (`n = 77`) | Fit dari `data/tabel_durasi.csv` | Log-normal (`loc = 0`) | `shape = 0,8101`; `scale = 111,14` dtk (`μ = ln(111,14) = 4,7108`) |
-| Durasi subset `JAM 10` (`n = 35`) | Fit subset `Waktu == "JAM 10"` | Log-normal (`loc = 0`) | `shape = 0,7370`; `scale = 97,15` dtk (`μ = 4,5763`) |
-| Durasi subset `JAM 12` (`n = 33`) | Fit subset `Waktu == "JAM 12"` | Log-normal (`loc = 0`) | `shape = 0,7578`; `scale = 147,53` dtk (`μ = 4,9940`) |
-| Waktu antar-kedatangan | Asumsi skenario (proses Poisson) | Eksponensial | `λ = 80`, `150`, dan `200` pengunjung/jam (`rata-rata = 3600 / λ` detik) |
-| Pembagian waktu konter vs penjual | Asumsi skenario proporsional | Proporsi dari durasi log-normal | Porsi konter `15%`, `25%`, `30%`; sisanya (`85%`, `75%`, `70%`) di stan penjual |
+| Variabel Input | Sumber | Distribusi | Parameter di Python (`model_kantin.py`) | Parameter di Warteschlangensimulator |
+| --- | --- | --- | --- | --- |
+| Bentuk sebaran layanan (`σ`) | Estimasi dari `data/tabel_durasi.csv` (`n = 77`) | Log-normal | `σ = pstdev(ln(durasi)) = 0,810095` | Tersirat pada simpangan baku log-normal |
+| Waktu layanan `S0` & `S1` | Bentuk `σ` dari data + asumsi rerata layanan 120 dtk | Log-normal | `lognormvariate(μ, σ)` dengan `μ = ln(120) − σ²/2 = 4,459365`, `σ = 0,810095` | `LogNormalDist(120; 115,571772)` (rerata 120 dtk, std 115,571772 dtk) |
+| Waktu layanan `S2` (percepatan 10%) | Faktor `0,9` dari layanan `S1` | Log-normal | `0,9 × layanan(S1)` (setara rerata 108 dtk, `σ = 0,810095`) | `LogNormalDist(108; 104,014595)` (rerata 108 dtk, std 104,014595 dtk) |
+| Waktu antar-kedatangan utama | Asumsi laju 125 pengunjung/jam | Eksponensial | `expovariate(1 / 28,8)` (rerata `28,8` detik) | `ExpDist(28,8)` (rerata `28,8` detik) |
+| Uji sensitivitas antar-kedatangan | Asumsi laju 80, 125, 150, dan 200 pengunjung/jam | Eksponensial | `expovariate(1 / antar)` dengan `antar` = `45`; `28,8`; `24`; `18` detik | `ExpDist(45)`, `ExpDist(28,8)`, `ExpDist(24)`, `ExpDist(18)` |
+
+Penetapan parameter log-normal yang ekuivalen antara parameter skala logaritmik `(μ, σ)` di Python dan parameter skala asli `(rerata, simpangan baku)` di Warteschlangensimulator memastikan kedua perangkat menyimulasikan distribusi waktu layanan yang sama persis.
